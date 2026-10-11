@@ -98,3 +98,10 @@ Preserved as a **runnable legacy learning project**. It shows part of the path f
 ---
 
 <div align="center"><b>EXPERIMENT → LEARN → REBUILD BETTER</b></div>
+
+
+## Scope and maintenance — October 2026
+
+Early fitness proof of concept. The maintained product direction is [Project Creation](https://github.com/YukiShinobi/project-creation); this repository is preserved for experiments and lessons learned.
+
+These repositories document individual experiments or products. A README describes the codebase but is not a claim of independently verified production availability. For current flagship work see [Project Creation](https://github.com/YukiShinobi/project-creation), [Veyra](https://github.com/YukiShinobi/YukiShinobi-veyra), and [Simply Management](https://github.com/YukiShinobi/SIMPLYMANAGEMENT-WEBSITE).
