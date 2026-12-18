@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import {
   Area,
   AreaChart,
@@ -8,6 +8,29 @@ import {
   XAxis,
   YAxis
 } from 'recharts';
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function subscribeToMotion(listener) {
+  reducedMotion.addEventListener('change', listener);
+  return () => reducedMotion.removeEventListener('change', listener);
+}
+const prefersLessMotion = () => reducedMotion.matches;
+
+function ScoreRing({ points, percent }) {
+  return (
+    <div className="score-card">
+      <span>Today</span>
+      <strong aria-live="polite"><em key={points}>{points}</em></strong>
+      <small>progress points</small>
+      <svg viewBox="0 0 64 64" className="score-ring" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" />
+        <circle cx="32" cy="32" r="28" pathLength="100" strokeDasharray="100"
+          strokeDashoffset={100 - percent} transform="rotate(-90 32 32)" />
+        <text x="32" y="36" textAnchor="middle">{percent}%</text>
+      </svg>
+    </div>
+  );
+}
 
 const initialHistory = [
   { day: 'Mon', score: 42 },
@@ -27,6 +50,7 @@ const habits = [
 ];
 
 export default function App() {
+  const reduce = useSyncExternalStore(subscribeToMotion, prefersLessMotion);
   const [completed, setCompleted] = useState(['workout']);
   const [history, setHistory] = useState(initialHistory);
   const [goal, setGoal] = useState(80);
@@ -62,11 +86,7 @@ export default function App() {
             and game-inspired motivation before the ideas evolved into Project Creation.
           </p>
         </div>
-        <div className="score-card">
-          <span>Today</span>
-          <strong>{dailyPoints}</strong>
-          <small>progress points</small>
-        </div>
+        <ScoreRing points={dailyPoints} percent={progress} />
       </section>
 
       <section className="grid two">
@@ -86,9 +106,15 @@ export default function App() {
                 <button
                   className={`habit ${active ? 'active' : ''}`}
                   key={habit.id}
+                  aria-pressed={active}
                   onClick={() => toggleHabit(habit.id)}
                 >
-                  <span className="check">{active ? '✓' : ''}</span>
+                  <span className="check" aria-hidden="true">
+                    {active && <svg viewBox="0 0 20 20" width="18" height="18">
+                      <path d="M4 10l4 4 8-9" pathLength="1" fill="none" stroke="currentColor"
+                        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>}
+                  </span>
                   <span>{habit.label}</span>
                   <b>+{habit.points}</b>
                 </button>
@@ -124,7 +150,7 @@ export default function App() {
                 <XAxis dataKey="day" stroke="#7d8594" tickLine={false} axisLine={false} />
                 <YAxis stroke="#7d8594" tickLine={false} axisLine={false} domain={[0, 100]} />
                 <Tooltip contentStyle={{ background: '#111827', border: '1px solid #2b3342', borderRadius: 12 }} />
-                <Area type="monotone" dataKey="score" stroke="#a52a3a" strokeWidth={3} fill="url(#scoreFill)" />
+                <Area isAnimationActive={!reduce} animationDuration={550} type="monotone" dataKey="score" stroke="#a52a3a" strokeWidth={3} fill="url(#scoreFill)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -139,7 +165,7 @@ export default function App() {
         </article>
         <article className="mini-card">
           <span>Weekly score</span>
-          <strong>{history.at(-1)?.score ?? 0}</strong>
+          <strong className="latest-score" key={history.at(-1)?.score}>{history.at(-1)?.score ?? 0}</strong>
           <small>simple feedback, not noisy data</small>
         </article>
         <article className="mini-card goal-card">
