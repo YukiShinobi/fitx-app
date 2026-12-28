@@ -105,3 +105,7 @@ Preserved as a **runnable legacy learning project**. It shows part of the path f
 Early fitness proof of concept. The maintained product direction is [Project Creation](https://github.com/YukiShinobi/project-creation); this repository is preserved for experiments and lessons learned.
 
 These repositories document individual experiments or products. A README describes the codebase but is not a claim of independently verified production availability. For current flagship work see [Project Creation](https://github.com/YukiShinobi/project-creation), [Veyra](https://github.com/YukiShinobi/YukiShinobi-veyra), and [Simply Management](https://github.com/YukiShinobi/SIMPLYMANAGEMENT-WEBSITE).
+
+## Explore the legacy prototype
+
+Install the declared React dependencies and use `npm start` for the development UI or `npm run build` for a static build. [src/App.js](src/App.js) contains the application view and [src/styles.css](src/styles.css) its styling. Inspect the screen and compare its state/persistence boundary with [Project Creation](https://github.com/YukiShinobi/project-creation); this remains a legacy experiment rather than the active product. Build and browser checks were not rerun for this documentation-only update.
